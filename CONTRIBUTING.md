@@ -1,6 +1,6 @@
 # Contributing to RepLog
 
-This guide applies to human developers and AI-assisted contributions alike. The project is currently private; coordinate access and contributions with the maintainer. A public license has not been approved; see the [rights notice](LICENSE.md) and [license/CLA concept](docs/licensing.md). Do not publish independent copies of RepLog; establish sufficient rights for individual contributions before merging them.
+This guide applies to human developers and AI-assisted contributions alike. The project is currently private; coordinate access with the maintainer. Project-owned code is licensed under [AGPL-3.0-only](LICENSE); see [NOTICE.md](NOTICE.md) for separate asset and branding terms and [licensing and contribution rights](docs/licensing.md) for rights review. Once public contributions are enabled, compliant forks and contributions are welcome.
 
 ## Getting started
 
@@ -32,9 +32,9 @@ Use English for issues, pull requests, comments, commits, developer documentatio
 
 ## Contribution rights and identity
 
-- Before working on a change, confirm access and contribution permission with the maintainer. Until the source-available license and CLA are legally reviewed and approved, no public grant is in force. An external contribution must not be merged unless the authorized rights holder has recorded sufficient usage rights for that contribution.
+- By submitting code under AGPL-3.0-only, contributors retain their copyright and grant the rights in that license. Sign off human-authored contributions using `git commit -s` under the [Developer Certificate of Origin (DCO) 1.1](https://developercertificate.org/). Each contributor must certify their own work; never fabricate a sign-off. The maintainer checks authority, license compatibility and provenance before merging. Any additional rights for alternative official licensing require a separate reviewed, voluntary agreement; the DCO does not grant those rights.
 - Disclose material third-party or AI-assisted contributions, identify their sources and applicable terms, and verify that you are entitled to provide the work. Do not copy code or assets from unrelated projects unless their license permits the intended integration.
 - Use a GitHub noreply or otherwise approved public commit address. Check your local Git identity before committing, since old commit metadata and public copies cannot reliably be recalled. Do not put personal contractual information into PRs.
-- Keep official APK signing, store publishing, donations and licensing under the project lead’s control. Feature contributions are welcome within the approved terms; official publication is a separate approval.
+- Keep official APK signing, official store publishing, and project donations under the project lead’s control. Independently licensed AGPL forks are allowed; clearly distinguish them from official RepLog and respect separate asset/brand terms. Official publication is a separate approval.
 
 Report security problems privately to the maintainer, never in public issues. Do not include personal data, tokens or signing material in code, logs or build artifacts. A formal private reporting channel must be established before publication.

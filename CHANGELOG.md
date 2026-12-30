@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AGPL licensing and contribution rules (2026-12-30)
+- Owner selected AGPL-3.0-only for project-owned code, original documentation and project-owned text/data. Added the unmodified standard license, NOTICE for separate artwork, existing third-party terms and project identity, and a DCO-based contribution workflow. Any additional alternative-license permission requires an individually approved agreement. No public visibility, signed build, or app-store release was authorized.
+- Add a checksum-pinned Gitleaks workflow for redacted repository-history and working-tree secret scanning, separate from the five application CI checks; no findings artifacts uploaded.
+
 ## Unreleased — Clean collaboration repository (2026-12-30)
 - RepLog now has a separately prepared private source repository with a clean history. Earlier development, issues, PRs, branches, artifacts and logs remain privately archived. Active work is recreated with new issue numbers; canonical links and contribution rules are updated. The current [roadmap](docs/roadmap.md) is authoritative.
 - Noreply web commit identity enabled; prepare owner-only signed Android workflow, protected release environment and temporary CI artifact retention. No app runtime, data format, app ID, signing key or public rights changed.

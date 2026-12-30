@@ -6,7 +6,7 @@ Use English for GitHub issues, PRs, comments, commit messages, developer-facing 
 
 ## Relevant documentation
 
-- Always: [architecture](docs/architecture.md), [development](docs/development.md); for privacy, security and rights: [security](docs/security.md), [licensing concept](docs/licensing.md).
+- Always: [architecture](docs/architecture.md), [development](docs/development.md); for privacy, security and rights: [security](docs/security.md), [licensing and contribution rights](docs/licensing.md).
 - Before any UI change: read [design](docs/design.md) in full. Preserve eight stable themes, Manrope, shared components, color/glass tokens and accessibility.
 - Exercises, equipment images and body representations: [exercises](docs/exercises.md); never invent activation percentages or claim anatomical validation.
 - Native platforms/builds: [release](docs/release.md). Preserve Android ID/signature for updates; never present unsigned iOS builds as installable IPAs.

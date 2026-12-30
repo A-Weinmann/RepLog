@@ -48,6 +48,8 @@ The server is not required to use RepLog. For server development: Node 24, `npm 
 
 English is the working language for repository collaboration. The developer-facing Markdown specifications are in English; stable identifiers and existing German user-facing content are preserved. Internationalizing the app itself is tracked in [#14](https://github.com/A-Weinmann/RepLog/issues/14).
 
-## Project status and rights
+## License and project status
 
-The repository is currently in private development. The intended model is source-available, with official distribution by the maintainer, not an OSI open-source license. See the [rights notice](LICENSE.md) and [licensing concept](docs/licensing.md). Public licensing and store distribution have not been approved. Do not commit personal training data, secrets or backups. The earlier development history, including React/Capacitor, is retained privately outside this repository. This repository starts from a reviewed source snapshot; no old build artifacts or private history are part of it.
+RepLog’s project-owned code is licensed under [AGPL-3.0-only](LICENSE). Contributions are welcome under the [contribution guide](CONTRIBUTING.md); compliant independent forks and commercial distribution are permitted. Separate artwork, branding and third-party terms are explained in [NOTICE.md](NOTICE.md); [licensing and contribution rights](docs/licensing.md) covers the release and rights workflow. Official releases are maintained by the project owner and are intended to remain free.
+
+The repository remains private pending the publication review. No store release has been approved. Do not commit personal training data, secrets or backups. The earlier development history, including React/Capacitor, is retained privately outside this repository; no old build artifacts or private history are part of it.

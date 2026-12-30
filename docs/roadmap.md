@@ -4,7 +4,7 @@ As of 2026-12-30. [GitHub Issues](https://github.com/A-Weinmann/RepLog/issues) a
 
 ## Publication and stabilization
 
-- [#7 — Public collaboration and release approvals](https://github.com/A-Weinmann/RepLog/issues/7): source-available license/CLA, rights chains, security, repository settings and publication decision. Public source visibility and signed/store distribution are separate decisions.
+- [#7 — Public collaboration and release approvals](https://github.com/A-Weinmann/RepLog/issues/7): AGPL-3.0-only code license, contributor/asset rights, security, repository settings and publication decision. Public source visibility and signed/store distribution are separate decisions.
 - [#17 — Fix app closure when switching appearance](https://github.com/A-Weinmann/RepLog/issues/17): reproduce and verify on a physical device.
 - [#1 — File Picker migration and Android security fix](https://github.com/A-Weinmann/RepLog/issues/1).
 - [#2 — Secure Storage lossless migration](https://github.com/A-Weinmann/RepLog/issues/2).

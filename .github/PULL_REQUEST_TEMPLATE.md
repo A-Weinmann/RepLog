@@ -12,7 +12,7 @@ What changed and why?
 - [ ] Physical device/migration tests performed where required; outstanding acceptance explicitly listed.
 - [ ] Lockfile, app IDs, data integrity, privacy and rights unchanged or consciously reviewed.
 - [ ] Documentation/changelog updated where relevant.
-- [ ] The maintainer has checked contribution rights and third-party/AI-assisted provenance. Where required, separate approved agreement acceptance is recorded privately; this checkbox is not a CLA.
+- [ ] Human contributions have a personal DCO 1.1 sign-off (`git commit -s`); third-party and AI-assisted material is disclosed with applicable notices. The maintainer has reviewed contribution rights. Separate permission for alternative licensing, if required, is recorded privately; this checkbox is not a CLA.
 
 Test evidence, limitations, and screenshots (if UI changed):
 
