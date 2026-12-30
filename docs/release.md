@@ -153,7 +153,8 @@ Review date: 2026-12-29. Apple websites take precedence over these working notes
 ## Public publication (not yet approved)
 
 - [ ] Audit repository and entire reachable Git history, archive branches, Actions logs and artifacts for personal data, secrets and embedded third-party content; rotate affected secrets if necessary.
-- [ ] Source-available direction decided; legally finalize and approve [license/CLA and chain of rights](licensing.md). Verify rights holder and third-party/asset/brand rights.
+- [x] Code license selected: [AGPL-3.0-only](../LICENSE).
+- [ ] Review [licensing and chain of rights](licensing.md), including third-party/asset/brand rights, Corresponding Source offers for public binary/network releases, and any additional contributor permission needed for store distribution. Preserve the license and notices in official packages; keep the exact versioned source available. No contradictory EULA.
 - [ ] Complete [security and quality review](security.md) with all remaining release gates.
 - [ ] Agree contributor rules, responsibilities, review/branch protection and confidential security reporting.
 - [ ] Legally review privacy/security, operator/store information where applicable, support and donation rules. Do not claim charitable status.

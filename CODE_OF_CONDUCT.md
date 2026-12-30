@@ -17,4 +17,4 @@ Contact the maintainer through an established private channel to report conduct 
 
 The maintainer may remove inappropriate content, pause discussions, restrict participation or take other proportionate steps under GitHub's applicable policies. Reports should be handled discreetly and fairly, without retaliation. GitHub's own community guidelines and reporting tools also apply.
 
-This document does not grant rights to the RepLog code or replace the [contribution guide](CONTRIBUTING.md), [rights notice](LICENSE.md) or [security policy](SECURITY.md).
+This document does not grant rights to the RepLog code or replace the [contribution guide](CONTRIBUTING.md), [license](LICENSE) and [notices](NOTICE.md) or [security policy](SECURITY.md).

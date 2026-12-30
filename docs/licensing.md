@@ -1,68 +1,41 @@
-# Licensing and rights concept
+# Licensing and contribution rights
 
-**Project lead's decision:** publicly viewable source code and voluntary collaboration, with official publication and potential funding exclusively by the project owner. No permission to use RepLog code in other apps or distribute modified copies as an independent app. No sales/donation model for third parties based on protected RepLog code. The official app should remain free; voluntary project support is a separate decision.
+## Decision
 
-**Status:** source-available, not OSI open source. The following text is a working draft for legal review, not a license already granted. The current [rights notice](../LICENSE.md) remains in place. Before publication, clarify the actual rights holder (full identity), chain of rights and legally effective acceptance of terms. No publication has taken place. This English translation preserves the draft's intent; it is not an authoritative legal instrument.
+The project owner selected **AGPL-3.0-only** on 2026-12-30, following the openGym model. The [full, unmodified GNU license](../LICENSE) applies to covered project-owned code, original documentation and project-owned text/data. [NOTICE.md](../NOTICE.md) explains the distinct treatment of third-party material, raster illustrations and project identity. RepLog remains a private development repository until the owner authorizes public visibility; source licensing and distribution of official binaries are separate decisions.
 
-## Which license is suitable?
+The AGPL is an OSI-approved open-source license. Recipients retain the right to run, study, modify, distribute and commercially use covered code under its conditions. Copyleft requires applicable redistributions of covered derivative works to remain under the AGPL with Corresponding Source; modified covered programs that support remote interaction must offer their Corresponding Source to those remote users under section 13. The full license, not this summary, governs. The maintainer retains copyright in original work (to the extent legally held), not an exclusive right to distribute AGPL-licensed copies. Recipients' existing rights under the AGPL cannot be recalled simply by changing the repository's visibility or licensing future versions differently.
 
-| Model | Suitability |
-|---|---|
-| MIT / Apache-2.0 | No: reuse and redistribution including commercial use are permitted. |
-| MPL-2.0 / GPL-3.0 | No: disclosure obligations apply, but others may distribute derived apps, including for payment. |
-| PolyForm Noncommercial 1.0.0 | No: permits noncommercial redistribution and modifications. |
-| PolyForm Strict 1.0.0 | Close to distribution prohibition, but does not permit modifications as a general license. Separate modification permission needed; it also permits other noncommercial uses. |
-| Custom narrowly limited source-available/contribution license | Recommended for review: expressly limited to inspection, local development and submitting contributions; no independent distribution or general code reuse. |
+The project owner manages official RepLog releases, app signing, store accounts, project identity and merges; the project intends official downloads to remain free, supported by optional donations if approved separately. Clearly identified independent forks may have other funding models under the AGPL. A trademark policy cannot restrict legitimate code-license rights or independently authored implementations. See [NOTICE.md](../NOTICE.md).
 
-An actual open-source license cannot generally exclude commercial use. GitHub Terms of Service D.5 allow viewing and forking a public repository **within GitHub**, even without an additional license. No license text should misrepresent this. A fork for contributing is not the same as permission for app-store distribution. Public copies can persist afterwards.
+## Contribution model
 
-## Draft: narrowly limited project license
+- Code contributions are submitted under AGPL-3.0-only, unless an independently licensed, compatible component is identified and accepted with its required notices. Contributors retain copyright in their own original work. No transfer of ownership or exclusive assignment is required for an ordinary AGPL contribution.
+- Before accepting external work, establish the contributor's authority to contribute. Use the [Developer Certificate of Origin (DCO) 1.1](https://developercertificate.org/) sign-off (`git commit -s`) for each human-authored contribution; each contributor must personally certify it. Never fabricate a sign-off for someone else. The sign-off is a rights/provenance declaration, not a copyright assignment, a CLA, or permission to relicense under incompatible terms.
+- Disclose material third-party or AI-assisted code, data, and assets; identify source, version, license and modifications. Do not accept secrets, employer/client property without authorization, or materials whose redistribution rights cannot be established. For separate raster or branding assets, agree specific rights terms before acceptance.
+- Keep contributor identity, commit IDs, and any additional rights records accurately and privately where appropriate; use GitHub noreply addresses for public Git history. Do not ask contributors to put personal contractual information, private email addresses or documents in public PRs.
+- The maintainer reviews all contributions, tests and rights notices; acceptance is not promised. The project does not promise compensation for voluntary contributions; mandatory statutory rights remain unaffected.
 
-**Not yet effective — replace placeholders before signing: [full name/address of rights holder], [approval date], https://github.com/A-Weinmann/RepLog.**
+## Additional permission for alternative official licensing (optional CLA; review required)
 
-1. **Scope:** Only project-specific components of RepLog that the licensor actually has authority to license (source code, original documentation, original protectable graphics). Third-party components and rights already granted are unaffected.
-2. **Permission:** A nonexclusive right to inspect the source code, reproduce it locally, build and modify it for one's own non-distributed learning, development and testing purposes in connection with the official RepLog project, and submit improvements to the official project through issues and pull requests. Publication of contributions/forks within GitHub only to the extent allowed by platform terms or these collaboration purposes. No additional general license grant to third parties.
-3. **Not permitted without written consent:** Incorporating protected RepLog code or derived works into other products, publishing as a separate app, distributing externally, offering in a store under another name, providing as one's own download/hosted service, commercially exploiting, sublicensing, or using project brand/logo to imply official publication. No prohibition on independently authored solutions to the same idea, public-domain parts or statutorily mandatory use.
-4. **Official builds:** App binaries officially released by the rights holder may be installed free of charge and used for their intended purpose under separate end-user terms. Permission to use a build does not grant general source-code or distribution rights. Observe statutory backup, exhaustion and other rights.
-5. **Contributions:** Before accepting a PR, the project owner must have sufficient usage rights (see draft below). Project lead decides on merges, package ID, brand, releases, publication, funding model and grants of additional usage rights. No guarantee that contributions will be accepted or published.
-6. **Notices:** Preserve existing copyright, license and third-party notices. Do not make claims about rights in purely AI-generated or otherwise unprotectable material without review. No entitlement to support, updates or specific features; liability, termination, choice of law and consumer rights to be supplemented after legal review. Mandatory law and GitHub's platform terms prevail.
+The ordinary AGPL grant is sufficient for AGPL distribution. An additional contributor license agreement may be useful for releases under other conditions, including potential store distribution terms that require additional permissions. A DCO is not such an agreement. Do not assume the maintainer may relicense other people's code, or that the AGPL by itself resolves every app-store condition.
 
-## Draft: Contributor License Agreement (CLA)
+If additional rights are needed, prepare a separate, versioned agreement for legal review and record the contributor's voluntary, verifiable acceptance **before** incorporating that work into a release requiring those rights. The intended approach is nonexclusive: copyright remains with its author, the licensor confirms authority and identifies covered commits, and any additional license is limited to agreed project purposes (including separately authorized official distribution and sublicensing). Previously released AGPL rights remain intact. Define actual parties, scope, term, applicable law, rights and evidence before acceptance; no CLA is automatically activated by this document or a PR checkbox. No exclusive copyright transfer. If no additional grant exists, continue complying with the AGPL or do not make a release that requires incompatible terms.
 
-Before merging, obtain demonstrable, voluntary acceptance by the specific contributor (GitHub account plus required identification). A checkbox or PR alone without explicit terms, version and evidence is insufficient as a blanket record.
+## Rights and official releases
 
-- Contribution identification: specifically identified pull request, commit SHAs and associated content. Contributor is authorized to grant the rights (or relevant rights holder, e.g. employer, consents).
-- Copyright remains with its author. Intended grant: worldwide, for the duration of applicable protection, **exclusive** usage rights to the actual RepLog rights holder to incorporate and exploit the specific contribution as part of RepLog and derived RepLog versions, including reproduction, adaptation, making available publicly, distribution, commercial and noncommercial publication and purpose-appropriate sublicensing. Scope and exceptions require legal review; no claim to general skills or independent original works.
-- Contributor may additionally opt to be credited as author; moral rights remain unaffected. No transfer of rights in pre-existing third-party libraries. Document third-party content with source, version, license and modifications.
-- Collaboration is voluntary; compensation, participation or acceptance is not promised. Mandatory statutory claims, any effective individual agreements and third-party rights are not excluded.
-- Record license/CLA version, identity, date, documented consent and associated commits in a traceable, data-minimizing manner. No sensitive personal contractual information in public Git. No merging external contributions without separate written approval until final agreement.
-- Existing contributions, AI-assisted content, employment relationship and images/designs must be separately reviewed for original protectability and chain of rights. Maintainer can only grant rights actually held. A general DCO (Developer Certificate of Origin) alone does not substitute for this specific grant of exploitation rights.
+- Confirm the rights chain for current app, server, documentation, exercise text/data and assets, including material retained from the earlier private project, third-party libraries, fonts and generated artwork. Do not claim rights not actually held. Keep an evidence inventory privately. [NOTICE.md](../NOTICE.md) is the repository's starting inventory, not a legal clearance opinion.
+- For every public binary, publish the exact covered Corresponding Source and build instructions as required by the AGPL (use a versioned source tag/commit, include license and applicable notices, and provide the required source-access mechanism). For the optional server, review section 13 and provide the actual modified source when applicable. Do not restrict the license with contradictory end-user terms.
+- Check distribution terms, particularly for iOS/App Store, before uploading; obtain any separately necessary contributor rights (or choose a compliant distribution route). A signed APK or green build is not proof of license compliance.
+- Review asset provenance, third-party/native dependencies, branding/name availability and privacy/operator information before public visibility and official releases. Do not claim exclusive rights in purely AI-generated material. Name/logo clearance is separate from project code licensing.
+- Keep store accounts, signing keys and official publication under the project owner's control. No donation accounts, paid plans or legal agreements are activated by selecting AGPL.
 
-## Third parties and assets
+## References
 
-- Manrope: SIL Open Font License 1.1, original notice in [OFL.txt](../app/assets/fonts/OFL.txt). Do not subject it to RepLog project license; include original license text in app binary.
-- Flutter/Dart, Dart packages, native plugins, Android/iOS libraries, Node/SQLite and container base: their original rights/license texts remain authoritative; review full inventory from final dependency tree and native builds before publication. Flutter license screen contains package license texts; it does not replace full asset/native audit.
-- Original generated muscle/equipment imagery and RepLog brand: document creation process, services used, inputs, terms of use and any human creative contributions. No guarantee of exclusive rights in AI-generated material. Review old web assets in archive separately.
-- Consider protecting project name/app logo after trademark research; trademark rights do not replace source-code rights. Do not promise contractual claims over mere ideas.
+- [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html) and [GNU GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html)
+- [OSI license entry](https://opensource.org/license/agpl-3-0) and [Open Source Definition](https://opensource.org/osd)
+- [Developer Certificate of Origin](https://developercertificate.org/)
+- [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+- [openGym](https://github.com/DuarteSantos8/openGym) and [Skulpt](https://github.com/skulptapp/skulpt) are examples of copyleft projects; their source code and assets are not imported into RepLog.
 
-## Practical rights review and acceptance workflow
-
-- Scope the proposed grant to project-owned work in this repository only. The definitive agreement must identify the actual licensor, terms version, acceptance method, and rights-cleared content; keep records privately and do not expose personal addresses in public Git simply for convenience.
-- Maintain a private proof-of-rights inventory for each source contribution and original asset (including the pre-existing 16 anatomy PNGs and 12 equipment PNGs, font provenance, generation prompts/service terms, source inputs and human modifications). The current visual assets are not independently validated for anatomical accuracy or exclusive rights.
-- Before accepting external PRs, obtain the approved versioned contributor agreement and record its acceptance, authorized contributor identity, scope/commit IDs and rights provenance separately. For any third-party code or library, retain applicable notices and comply with its license. A PR template checkbox is a review reminder, not a binding CLA.
-- A final public source-available license and CLA need legal review. Do not activate the draft automatically when changing repository visibility. Official binary end-user terms, store operator/privacy notices, funding decisions and brand clearance are separate.
-
-## Before public publication
-
-- [ ] Clarify rights holder's identity and existing rights for every part of the current source snapshot and any material derived from earlier private development.
-- [ ] Legal advice: finalize source-available license and CLA (German/EU law, platform terms, liability, consumer protection, mandatory exceptions); official app EULA, free-use and donation rules separately.
-- [ ] Place finalized license at root; retain original third-party notices; document contribution acceptance and protect review rules.
-- [ ] Put store publisher and signing under exclusive maintainer control; brand/name review. Publication remains a separate decision.
-
-## Legal framework references
-
-- [OSI: Open source and commercial use](https://opensource.org/faq)
-- [GitHub Terms of Service, D.5–6](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
-- [GitHub: Licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
-- [PolyForm Strict](https://polyformproject.org/licenses/strict/1.0.0), [NonCommercial](https://polyformproject.org/licenses/noncommercial/1.0.0)
-- [UrhG §29](https://www.gesetze-im-internet.de/urhg/__29.html), [§31](https://www.gesetze-im-internet.de/urhg/__31.html), [§69a](https://www.gesetze-im-internet.de/urhg/__69a.html), [§69c](https://www.gesetze-im-internet.de/urhg/__69c.html), [§69d](https://www.gesetze-im-internet.de/urhg/__69d.html), [§69b](https://www.gesetze-im-internet.de/urhg/__69b.html)
+Use [issue #7](https://github.com/A-Weinmann/RepLog/issues/7) for the public launch gate. Existing legal/privacy review and asset-rights obligations remain open, not waived by the code-license selection.
