@@ -1,0 +1,14 @@
+/.dart_tool/
+/.flutter-plugins*
+/.packages
+/build/
+/android/
+/windows/
+/ios/
+/macos/
+/linux/
+/web/
+/.idea/
+/.metadata
+*.iml
+/RepLog-*.zip

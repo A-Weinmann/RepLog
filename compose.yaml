@@ -1,0 +1,20 @@
+services:
+  replog:
+    build:
+      context: ./server
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      SYNC_TOKEN: ${SYNC_TOKEN:?Set a private token with at least 24 characters in .env}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    volumes:
+      - replog-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+volumes:
+  replog-data:
