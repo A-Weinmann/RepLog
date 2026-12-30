@@ -1,9 +1,9 @@
-FROM node:24-bookworm-slim AS test
+FROM node:26-bookworm-slim AS test
 WORKDIR /app
 COPY . ./server
 RUN npm --prefix server test
 
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8787 DATA_DIR=/data
 COPY --from=test /app/server/index.mjs ./server/index.mjs
