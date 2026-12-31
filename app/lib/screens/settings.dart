@@ -15,24 +15,112 @@ import 'body_preference.dart';
 import '../core/body_model.dart';
 import '../core/launcher_icon_bridge.dart';
 
-class SettingsScreen extends StatelessWidget{
- const SettingsScreen({super.key});
- @override Widget build(BuildContext context)=>ScreenBody(children:[
- const RepLogBrand(),const Gap(),
- ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.palette_outlined),title:const Text('Erscheinungsbild'),subtitle:Text(palettes.firstWhere((p)=>p.id==AppScope.of(context).appearance.theme).name),trailing:const Icon(Icons.chevron_right),onTap:()=>push(context,const AppearanceScreen())),
- const Divider(),
- ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.accessibility_new_outlined),title:const Text('Körperdarstellung'),subtitle:Text(bodyModelLabel(AppScope.of(context).bodyModel??'neutral')),trailing:const Icon(Icons.chevron_right),onTap:()=>push(context,const BodyPreferenceScreen())),
- const Divider(),
- ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.notifications_outlined),title:const Text('Erinnerungen'),subtitle:const Text('Uhrzeiten, Wiederholungen und Satzpausen'),trailing:const Icon(Icons.chevron_right),onTap:()=>push(context,const ReminderScreen())),
- const Divider(),
- ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.backup_outlined),title:const Text('Datensicherung'),subtitle:const Text('JSON, CSV und Wiederherstellung'),trailing:const Icon(Icons.chevron_right),onTap:()=>push(context,const BackupScreen())),
- const Divider(),ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.sync_outlined),title:const Text('Eigener Server / KI'),subtitle:const Text('Optionale, manuelle Synchronisierung'),trailing:const Icon(Icons.chevron_right),onTap:()=>push(context,const ServerScreen())),
- const Section('Datenschutz'),const Text('Trainingsdaten bleiben standardmäßig lokal. Du entscheidest über Datentransfers.'),
- ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.privacy_tip_outlined),title:const Text('Datenschutz und Datenverarbeitung'),trailing:const Icon(Icons.chevron_right),onTap:()=>push(context,const DataPrivacyScreen())),
- const Divider(),ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.description_outlined),title:const Text('Drittanbieter-Lizenzen'),trailing:const Icon(Icons.chevron_right),onTap:()=>showLicensePage(context:context,applicationName:'RepLog',applicationVersion:'0.2.1')),
- const Gap(),Text('RepLog · 0.2.1 · Flutter',style:context.typography.labelSmall)
- ]);
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Einstellungen')),
+      body: ScreenBody(children: [
+        const Section('Personalisierung'),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.palette_outlined),
+          title: const Text('Erscheinungsbild'),
+          subtitle: Text(
+            palettes.firstWhere((p) => p.id == app.appearance.theme).name,
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => push(context, const AppearanceScreen()),
+        ),
+        const Divider(),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.accessibility_new_outlined),
+          title: const Text('Körperdarstellung'),
+          subtitle: Text(bodyModelLabel(app.bodyModel ?? 'neutral')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => push(context, const BodyPreferenceScreen()),
+        ),
+        const Divider(),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.notifications_outlined),
+          title: const Text('Erinnerungen'),
+          subtitle: const Text('Uhrzeiten, Wiederholungen und Satzpausen'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => push(context, const ReminderScreen()),
+        ),
+        const Section('Daten und Integrationen'),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.backup_outlined),
+          title: const Text('Datensicherung'),
+          subtitle: const Text('JSON, CSV und Wiederherstellung'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => push(context, const BackupScreen()),
+        ),
+        const Divider(),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.sync_outlined),
+          title: const Text('Eigener Server / KI'),
+          subtitle: const Text('Optionale, manuelle Synchronisierung'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => push(context, const ServerScreen()),
+        ),
+        const Section('Allgemein'),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.privacy_tip_outlined),
+          title: const Text('Datenschutz'),
+          subtitle: const Text('Lokale Daten und optionale Verbindungen'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => push(context, const DataPrivacyScreen()),
+        ),
+        const Divider(),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.info_outline),
+          title: const Text('Über RepLog'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => push(context, const AboutScreen()),
+        ),
+      ]),
+    );
+  }
 }
+
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Über RepLog')),
+    body: ScreenBody(children: [
+      const RepLogBrand(),
+      const Gap(),
+      Text('Version 0.2.1 · Pre-Alpha', style: context.typography.bodySmall),
+      const Gap(),
+      const Text('RepLog ist ein lokal nutzbares Trainingstagebuch ohne verpflichtendes Konto. Die App befindet sich in Entwicklung.'),
+      const Gap(),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.description_outlined),
+        title: const Text('Drittanbieter-Lizenzen'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => showLicensePage(
+          context: context,
+          applicationName: 'RepLog',
+          applicationVersion: '0.2.1',
+        ),
+      ),
+    ]),
+  );
+}
+
 class AppearanceScreen extends StatelessWidget{
  const AppearanceScreen({super.key});
  @override Widget build(BuildContext context){
