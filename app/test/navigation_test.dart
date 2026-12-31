@@ -74,9 +74,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AboutScreen), findsOneWidget);
     expect(find.text('Drittanbieter-Lizenzen'), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text(previous), findsOneWidget);
     expect(find.byTooltip('Vorheriger Monat'), findsOneWidget);
@@ -117,7 +117,7 @@ void main() {
     await tester.tap(find.byTooltip('Einstellungen'));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsScreen), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text(previous), findsOneWidget);
     expect(tester.takeException(), isNull);
