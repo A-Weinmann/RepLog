@@ -1,10 +1,10 @@
 # Contributing to RepLog
 
-This guide applies to human developers and AI-assisted contributions alike. The project is currently private; coordinate access with the maintainer. Project-owned code is licensed under [AGPL-3.0-only](LICENSE); see [NOTICE.md](NOTICE.md) for separate asset and branding terms and [licensing and contribution rights](docs/licensing.md) for rights review. Once public contributions are enabled, compliant forks and contributions are welcome.
+This guide applies to human developers and AI-assisted contributions alike. RepLog is a pre-alpha development project, not a consumer release. While the repository is private, coordinate access with the maintainer. Once visible publicly, start with a fork and an existing issue rather than requesting direct write access. Project-owned code is licensed under [AGPL-3.0-only](LICENSE); see [NOTICE.md](NOTICE.md) for separate asset and branding terms and [licensing and contribution rights](docs/licensing.md) for rights review. Compliant forks and contributions are welcome under the project license and these guidelines.
 
 ## Getting started
 
-1. Read the [README](README.md) and [development guide](docs/development.md); run the app or server locally.
+1. Read the [README](README.md) and [development guide](docs/development.md); build the app or run the server locally with synthetic test data.
 2. Read the [architecture](docs/architecture.md). Follow the relevant specification in `docs/`.
 3. Coordinate work in an existing [issue](https://github.com/A-Weinmann/RepLog/issues); branch from `main`. Make small, understandable commits and open a pull request referencing the issue.
 4. Explain the changes, rationale, test evidence, limitations and screenshots where relevant. Use synthetic test data only.
@@ -17,7 +17,7 @@ Use English for issues, pull requests, comments, commits, developer documentatio
 - Issues are the active backlog; see the [roadmap](docs/roadmap.md) for major phases. Update existing issues instead of making duplicates. General questions and ideas belong in [Discussions](https://github.com/A-Weinmann/RepLog/discussions).
 - A PR is a concrete implementation proposal, not a to-do list. Use Draft while acceptance is incomplete; close superseded or rejected PRs with a reason. Evaluate dependency updates separately.
 - Labels: `security` (prioritized remediation, no confidential details), `dependencies` (libraries), `bug`, `enhancement`, `documentation`, `accessibility`; status labels `blocked` (document the blocker), `needs-testing` (acceptance pending), `ready-to-merge` (reviewed, unblocked PRs only). Recheck labels before merging; labels do not replace review or CI.
-- Merge deliberately only after current review and all five RepLog CI jobs pass: `test`, `backend`, `android`, `windows`, `ios`. Use `Closes #number` only when all acceptance criteria are fulfilled. No auto-merge. Normal merged head branches may be removed; preserve main, archive/legacy branches and open PR branches.
+- Merge deliberately only after current review and all five RepLog CI jobs pass: `test`, `backend`, `android`, `windows`, `ios`. Also verify the separate `secret-scan` job succeeds. External contributors must not be granted release credentials or write access merely to submit a PR. Use `Closes #number` only when all acceptance criteria are fulfilled. No auto-merge. Normal merged head branches may be removed; preserve main, archive/legacy branches and open PR branches.
 - [Repository rules](docs/development.md#repository-rules): the active main ruleset requires PRs, up-to-date CI and resolved review conversations. Do not bypass these safeguards with tokens or unreviewed permissions.
 
 ## Code
@@ -37,4 +37,4 @@ Use English for issues, pull requests, comments, commits, developer documentatio
 - Use a GitHub noreply or otherwise approved public commit address. Check your local Git identity before committing, since old commit metadata and public copies cannot reliably be recalled. Do not put personal contractual information into PRs.
 - Keep official APK signing, official store publishing, and project donations under the project lead’s control. Independently licensed AGPL forks are allowed; clearly distinguish them from official RepLog and respect separate asset/brand terms. Official publication is a separate approval.
 
-Report security problems privately to the maintainer, never in public issues. Do not include personal data, tokens or signing material in code, logs or build artifacts. A formal private reporting channel must be established before publication.
+Report security problems privately to the maintainer, never in public issues. Do not include personal data, tokens or signing material in code, logs or build artifacts. Use GitHub Private Vulnerability Reporting when enabled; follow [SECURITY.md](SECURITY.md). No public-app support, download or store release is promised during pre-alpha.

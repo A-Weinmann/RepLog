@@ -12,7 +12,8 @@ permissions:
 jobs:
   release:
     timeout-minutes: 35
-    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && inputs.confirm_signing
+    # Public pre-alpha collaboration never produces signed APKs.
+    if: github.event.repository.private == true && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && inputs.confirm_signing
     environment: android-release
     runs-on: ubuntu-latest
     defaults:

@@ -8,7 +8,7 @@
 
 ## Run the app locally
 
-The Flutter/Pub-generated `app/pubspec.lock` is tracked. Update packages deliberately with `flutter pub upgrade` and review resulting changes. CI enforces the lockfile and package hashes, checks security advisories reported by Pub and prints the dependency tree. PRs do not upload official app artifacts.
+The Flutter/Pub-generated `app/pubspec.lock` is tracked. Update packages deliberately with `flutter pub upgrade` and review resulting changes. CI enforces the lockfile and package hashes, checks security advisories reported by Pub and prints the dependency tree. Main-branch push/manual CI may upload temporary development artifacts; PRs do not upload them. Public source collaboration does not authorize a stable or signed release.
 
 ```sh
 cd app
@@ -63,8 +63,8 @@ The new RepLog repository starts with the reviewed source snapshot and its own c
 
 - Apply the [importable main ruleset](../.github/rulesets/main.json) via Settings → Rules → Rulesets; verify it is active and targets only `refs/heads/main`, requires reviewed PRs and all five up-to-date GitHub Actions checks (`test`, `backend`, `android`, `windows`, `ios`), conversation resolution, no force pushes, deletion or bypass actors. This JSON is a template, not proof of enforcement.
 - Zero required independent approvals temporarily permit the sole maintainer to review own PRs; increase to one once a second authorized maintainer is available. Delete merged head branches automatically; no auto-merge.
-- Verify [security settings](https://github.com/A-Weinmann/RepLog/settings/security_analysis): dependency graph, Dependabot alerts/security updates and malware alerts, read-only Actions token and no Actions-created/approved PRs. Public visibility permits additional eligible security features. Enable and verify them at public release.
-- Signing is restricted to explicit owner-triggered main workflow runs, with the signing secrets and branch restrictions configured in the protected `android-release` environment before first use. Never put signing keys or secrets into source code, forks or pull requests. Required environment review must be verified before signing.
+- Verify [security settings](https://github.com/A-Weinmann/RepLog/settings/security_analysis): dependency graph, Dependabot alerts/security updates and malware alerts, read-only Actions token and no Actions-created/approved PRs. Public visibility permits additional eligible security features. Enable and verify them when source collaboration becomes public; store release is separate.
+- Signing is restricted to explicit owner-triggered private-repository main workflow runs (never public pre-alpha CI), with the signing secrets and branch restrictions configured in the protected `android-release` environment before first use. Never put signing keys or secrets into source code, forks or pull requests. Required environment review must be verified before signing.
 - Verify all rules and checks on an ordinary PR. [Publication checklist (#7)](https://github.com/A-Weinmann/RepLog/issues/7) tracks remaining security, legal and publication work. No publication or paid plan change without approval.
 
 Official guides: [branch deletion](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches), [ruleset import](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository).
