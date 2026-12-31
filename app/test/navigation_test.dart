@@ -50,6 +50,7 @@ void main() {
     expect(find.text('Analyse'), findsOneWidget);
     final calendarShortcut = find.text('Trainingskalender öffnen');
     await tester.ensureVisible(calendarShortcut);
+    await tester.pumpAndSettle();
     await tester.tap(calendarShortcut);
     await tester.pumpAndSettle();
     expect(find.byType(AnalysisScreen), findsOneWidget);
@@ -68,6 +69,7 @@ void main() {
     expect(find.text('Personalisierung'), findsOneWidget);
     expect(find.text('Erscheinungsbild'), findsOneWidget);
     await tester.ensureVisible(find.text('Über RepLog'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Über RepLog'));
     await tester.pumpAndSettle();
     expect(find.byType(AboutScreen), findsOneWidget);
@@ -99,6 +101,7 @@ void main() {
     await tester.pumpAndSettle();
     final trainingShortcut = find.text('Trainingskalender');
     await tester.ensureVisible(trainingShortcut);
+    await tester.pumpAndSettle();
     await tester.tap(trainingShortcut);
     await tester.pumpAndSettle();
     expect(find.text(previous), findsOneWidget);
