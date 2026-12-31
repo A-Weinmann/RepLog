@@ -4,9 +4,9 @@ Binding supplement: [design](design.md). A successful build does not replace phy
 
 ## Android and Windows
 
-The CI workflow tests Flutter and Node separately, then creates the Android debug APK, complete Windows release directory and two iOS development artifacts. Download from [Actions](https://github.com/A-Weinmann/RepLog/actions), not the source-code ZIP. For Windows, extract all files together.
+**Pre-alpha source collaboration, not a consumer release.** CI tests Flutter and Node separately and compiles Android, Windows and iOS. Main-branch push/manual runs retain temporary Android debug APK, complete Windows directory and iOS development artifacts; PRs do not upload them. The maintainer approved retaining existing and future development artifacts even when public source visibility makes them downloadable by signed-in GitHub users with read access. These are transient CI outputs, not stable or supported app releases, and do not replace local testing. No GitHub Release, store submission or promotion is planned during this phase.
 
-The manually triggered workflow Signed Flutter Android APK on main builds an APK with the existing personal signing key. Secrets: ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD. Only trusted maintainers should run this workflow. The key is stored in temporary runner files and removed afterwards. Do not replace it: signing and package ID determine update compatibility. Verify upgrade and version code on a physical device before release. No automatic Play Store upload.
+The manually triggered workflow Signed Flutter Android APK is restricted to private repositories, the owner, explicit confirmation and main; it is disabled by the job condition for public pre-alpha collaboration. When separately authorized in a private environment, it builds an APK with the existing personal signing key. Secrets: ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD. Only trusted maintainers should run this workflow. The key is stored in temporary runner files and removed afterwards. Do not replace it: signing and package ID determine update compatibility. Verify upgrade and version code on a physical device before release. No automatic Play Store upload.
 
 ## iOS: GitHub Actions / local Mac
 
@@ -21,7 +21,7 @@ flutter build ios --release --no-codesign
 flutter build ios --simulator --debug
 ```
 
-Artifacts on the workflow run page: `RepLog-iOS-unsigned` (unsigned Runner.app in ZIP, **not** directly installable on an iPhone), `RepLog-iOS-simulator` (simulator app in ZIP). Extract on macOS and install into a booted compatible simulator with `xcrun simctl install booted Runner.app`.
+The main-branch development artifacts include `RepLog-iOS-unsigned` (unsigned Runner.app in ZIP, **not** directly installable on an iPhone) and `RepLog-iOS-simulator` (simulator app in ZIP). For simulator testing, extract the ZIP on macOS and install into a booted compatible simulator with `xcrun simctl install booted Runner.app`. These are CI artifacts, not signed IPAs or product releases.
 
 For a physical iPhone, sign with Xcode and register device. For TestFlight or App Store: Apple Developer Program, registered bundle ID, provisioning/distribution and signed `flutter build ipa`; no secrets in Git, no automatic upload. CI builds primarily serve technical verification.
 

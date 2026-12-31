@@ -1,34 +1,28 @@
 # RepLog
 
-An offline-first workout and fitness tracker for Android and Windows; iOS is in development and testing. One shared Flutter client, SQLite on the device, no mandatory cloud or account.
+**Pre-alpha · developer collaboration · not a consumer release**
+
+RepLog is an offline-first workout and fitness tracker built with Flutter. This is the active development repository, intended for developers who want to inspect the code, contribute improvements and help stabilize the project. It is not ready for general use. No stable release or store listing is being offered at this stage. CI development artifacts may be accessible to GitHub users, but they are not public product releases.
+
+## Project scope
 
 - Workout plans, flexible exercise order, set logging, rest timers and session duration
-- Calendar, progress analytics, 166 standard exercises with offline mini tutorials and qualitative muscle maps
-- Local reminders (Android/iOS), eight color systems, Manrope and subtle frosted glass
+- Calendar, progress analytics, the exercise catalog, mini tutorials and qualitative muscle maps
+- Local reminders, theme selection and a shared design system
 - JSON backups and an optional self-hosted server for manual synchronization and image recognition
 
-## Try the app
+Android and Windows are development targets; iOS remains in development/testing. Features, data formats and interfaces may change. The existing app UI is primarily German; repository collaboration is in English. See [the roadmap](docs/roadmap.md) and [open issues](https://github.com/A-Weinmann/RepLog/issues) for known gaps. Do not rely on pre-alpha builds for important or irreplaceable training records.
 
-RepLog is in private pre-release development. No stable public release has been published. The following CI artifacts are development builds, not store releases. Open the latest successful **RepLog CI** run on [Actions](https://github.com/A-Weinmann/RepLog/actions) and download the corresponding artifact:
-
-| Platform | Artifact |
-|---|---|
-| Android | RepLog-Flutter-debug-APK (extract ZIP, install APK) |
-| Windows | RepLog-Flutter-Windows (extract the entire folder) |
-| iOS | RepLog-iOS-unsigned / RepLog-iOS-simulator (development builds, not directly installable IPAs) |
-
-Export a JSON backup before migrating Android apps or changing signing keys. Do not blindly uninstall an existing app. See [development and migration](docs/development.md) and [builds and releases](docs/release.md). Official versioned downloads will be listed on [Releases](https://github.com/A-Weinmann/RepLog/releases) only after approval.
-
-## Code and getting started
+## Get started as a developer
 
 ```text
 app/        Flutter app: lib/core, lib/design, lib/screens, assets, test, tool
 server/     Optional Node/SQLite server (API, validation, tests, Dockerfile)
 docs/       Architecture, development, design, exercises, releases and roadmap
-.github/    Automated tests and native builds
+.github/    Automated tests and native build verification
 ```
 
-Install Flutter 3.50.4. Android example (requires Android SDK and Java 17):
+Install Flutter 3.50.4. Android local development example (requires Android SDK and Java 17):
 
 ```sh
 cd app
@@ -38,18 +32,20 @@ dart run tool/prepare_platforms.dart
 flutter run
 ```
 
-The server is not required to use RepLog. For server development: Node 24, `npm --prefix server test`. See [development.md](docs/development.md) for setup.
+The server is optional. For server development use Node 24 and run `npm --prefix server test` from the repository root. See [development.md](docs/development.md) for all platforms, test commands, safe local data handling and migration notes. Use synthetic data for testing. Export a JSON backup before migrating any existing test installation or changing signing keys.
 
-## Contribute and discuss
+CI verifies builds, not production readiness. The main-branch CI can retain temporary development artifacts for testing; they are not stable or supported downloads. Official signed releases, store distribution and promotional launch are deferred until separately approved. See [build and release policy](docs/release.md).
 
-- [Contribution guide](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
-- [Issues](https://github.com/A-Weinmann/RepLog/issues) · [Pull requests](https://github.com/A-Weinmann/RepLog/pulls) · [Discussions](https://github.com/A-Weinmann/RepLog/discussions)
-- [Architecture](docs/architecture.md) · [Design](docs/design.md) · [Exercise tutorials](docs/exercises.md) · [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md)
+## Contribute
 
-English is the working language for repository collaboration. The developer-facing Markdown specifications are in English; stable identifiers and existing German user-facing content are preserved. Internationalizing the app itself is tracked in [#14](https://github.com/A-Weinmann/RepLog/issues/14).
+Start with the [contribution guide](CONTRIBUTING.md) and an existing [issue](https://github.com/A-Weinmann/RepLog/issues). Discuss larger changes before implementing them; submit small reviewed pull requests with test evidence. Report confidential security issues using the [security policy](SECURITY.md).
 
-## License and project status
+- [Architecture](docs/architecture.md) · [Design](docs/design.md) · [Exercise/tutorial specification](docs/exercises.md)
+- [Roadmap](docs/roadmap.md) · [Changelog](CHANGELOG.md) · [Discussions](https://github.com/A-Weinmann/RepLog/discussions)
+- [Code of conduct](CODE_OF_CONDUCT.md) · [App localization issue #14](https://github.com/A-Weinmann/RepLog/issues/14)
 
-RepLog’s project-owned code is licensed under [AGPL-3.0-only](LICENSE). Contributions are welcome under the [contribution guide](CONTRIBUTING.md); compliant independent forks and commercial distribution are permitted. Separate artwork, branding and third-party terms are explained in [NOTICE.md](NOTICE.md); [licensing and contribution rights](docs/licensing.md) covers the release and rights workflow. Official releases are maintained by the project owner and are intended to remain free.
+## License
 
-The repository remains private pending the publication review. No store release has been approved. Do not commit personal training data, secrets or backups. The earlier development history, including React/Capacitor, is retained privately outside this repository; no old build artifacts or private history are part of it.
+Project-owned code is licensed under [AGPL-3.0-only](LICENSE). Contributions are welcome under the [contribution guide](CONTRIBUTING.md); compliant independent forks and commercial redistribution are permitted. Separate artwork, branding and third-party terms are explained in [NOTICE.md](NOTICE.md); [licensing and contribution rights](docs/licensing.md) covers the rights workflow.
+
+Source collaboration is distinct from official app distribution. The maintainer controls official releases, signing and branding. Never commit personal training data, secrets or backups. Earlier development is retained privately outside this repository; its old history and build artifacts were not imported.

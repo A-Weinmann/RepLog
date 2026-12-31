@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Developer-only public collaboration preparation (2026-12-31)
+- Describe RepLog as pre-alpha and document local developer setup, English contribution guidelines and known release gaps. No public download campaign, app-store release, website or stable binary publication.
+- Keep all platform compilation checks and routine temporary main-branch development artifacts (owner approved retention and accessibility); no public GitHub Release or store publication. Signed Android jobs cannot run in a public repository during this pre-alpha phase; official signing remains separately gated.
+- Clarify GitHub private vulnerability reporting and split source-publication checks from consumer distribution, device acceptance and app-store gates.
+
 ## Unreleased — AGPL licensing and contribution rules (2026-12-30)
 - Owner selected AGPL-3.0-only for project-owned code, original documentation and project-owned text/data. Added the unmodified standard license, NOTICE for separate artwork, existing third-party terms and project identity, and a DCO-based contribution workflow. Any additional alternative-license permission requires an individually approved agreement. No public visibility, signed build, or app-store release was authorized.
 - Add a checksum-pinned Gitleaks workflow for redacted repository-history and working-tree secret scanning, separate from the five application CI checks; no findings artifacts uploaded.

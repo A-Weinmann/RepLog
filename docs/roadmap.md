@@ -1,6 +1,6 @@
 # Roadmap
 
-As of 2026-12-30. [GitHub Issues](https://github.com/A-Weinmann/RepLog/issues) are the active backlog with individual acceptance criteria, progress and discussion. This overview groups the phases; do not maintain parallel checklists.
+As of 2026-12-31. RepLog is pre-alpha; the immediate goal is public source collaboration for developers, not consumer downloads, promotion or store distribution. [GitHub Issues](https://github.com/A-Weinmann/RepLog/issues) are the active backlog with individual acceptance criteria, progress and discussion. This overview groups the phases; do not maintain parallel checklists.
 
 ## Publication and stabilization
 
