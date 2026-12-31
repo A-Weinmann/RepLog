@@ -87,7 +87,7 @@ WCAG AA contrast targets: normal text ≥ 4.5:1, large text ≥ 3:1, relevant UI
 
 ### Settings and theme behavior
 
-- Section **Profile / Settings → Appearance**.
+- Section **Settings → Appearance**.
 - Eight visual theme cards with names, color strips and a clear selection indicator; no hidden theme selection.
 - Appearance mode: Light / Dark / System (default: System).
 - Theme applies globally: navigation, screens, dialogs, charts, image masks, muscle groups, timers and machine padding.
@@ -203,7 +203,7 @@ These layouts are references for features once implemented in the project. Do no
 │ Lat pulldown              70 kg    │
 │                                    │
 │ ╭────────────────────────────────╮ │
-│ │ Today Workout Analysis Profile │ │
+│ │    Today   Workout   Analysis  │ │
 │ ╰────────────────────────────────╯ │ ← floating glass
 └────────────────────────────────────┘
 ```
@@ -305,7 +305,7 @@ Equipment rendering on a calm surface, image height typically 180–230 dp, no c
 
 Theme names fully legible; wrap into one column on narrow screens. Mark selection with a checkmark and label, not just color.
 
-### Reminders (Profile / Settings)
+### Reminders (Settings)
 
 - Custom named reminders as a calm list: large time, name, chosen weekdays, sound status and enable switch. Tap to edit.
 - Time via 24-hour system time picker; weekdays individually selectable, at least one required. Sound toggle per reminder. No automatically created personal appointments or supplement recommendations.
@@ -516,6 +516,8 @@ Example structure: Background → Surface → SurfaceElevated → selected/activ
 The following rules combine Apple HIG [A1–A5] with the stricter or RepLog-specific goals.
 
 ### Navigation and system behavior (APPLE HIG / RepLog MUST)
+
+- Three primary destinations: Today (`Heute`), Training (`Training`), and Analysis (`Analyse`). A settings gear in the main app bar opens a standalone settings route; there is no profile tab. Analysis groups Overview, Calendar and Progress. See [Navigation](navigation.md) for the approved structure and state behavior.
 
 - Reliable bottom main navigation, clear active selection, labeled main tabs and predictable back navigation; do not unnecessarily block the iOS back gesture.
 - Prefer native or idiomatic iOS interactions for key system functions (permission dialogs, photo selection, sharing, date/time selection); do not force Android-specific interaction patterns.
