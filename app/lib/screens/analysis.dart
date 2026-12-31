@@ -6,63 +6,319 @@ import '../design/theme.dart';
 import '../design/widgets.dart';
 import 'training.dart';
 
-class CalendarScreen extends StatefulWidget {
- const CalendarScreen({super.key});
- @override State<CalendarScreen> createState()=>_CalendarScreenState();
-}
-class _CalendarScreenState extends State<CalendarScreen>{
- DateTime month=DateTime(DateTime.now().year,DateTime.now().month);
- String selected=dayKey(DateTime.now());
- @override Widget build(BuildContext context){
- final s=AppScope.of(context).snapshot;final w=rows(s['workouts']);
- final days=monthGrid(month),selectedWorkouts=w.where((x)=>x['date']==selected).toList();
- final monthWorkouts=w.where((x){final d=DateTime.parse(x['date']);return d.year==month.year&&d.month==month.month;}).toList();
- void shift(int n)=>setState((){month=DateTime(month.year,month.month+n);selected=dayKey(month);});
- return Scaffold(appBar:AppBar(title:const Text('Trainingskalender')),body:ScreenBody(children:[
- Row(children:[IconButton(tooltip:'Vorheriger Monat',onPressed:()=>shift(-1),icon:const Icon(Icons.chevron_left)),Expanded(child:Text(DateFormat('MMMM yyyy','de_DE').format(month),textAlign:TextAlign.center,style:context.typography.headlineMedium)),IconButton(tooltip:'Nächster Monat',onPressed:()=>shift(1),icon:const Icon(Icons.chevron_right))]),
- const Gap(8),Text('${monthWorkouts.length} Einheiten · ${monthWorkouts.fold<int>(0,(n,x)=>n+(x['durationSeconds'] as int))~/60} min',style:context.typography.bodySmall,textAlign:TextAlign.center),
- const Gap(),Row(children:['Mo','Di','Mi','Do','Fr','Sa','So'].map((x)=>Expanded(child:Text(x,textAlign:TextAlign.center,style:context.typography.labelSmall))).toList()),
- const Gap(4),LayoutBuilder(builder:(c,b){final cell=b.maxWidth/7;return Wrap(children:days.map((d){final key=dayKey(d),count=w.where((x)=>x['date']==key).length,active=selected==key;return SizedBox(width:cell,height:54,child:Semantics(button:true,selected:active,label:'${dateLabel(key)}, $count Trainings',child:InkWell(onTap:()=>setState(()=>selected=key),borderRadius:BorderRadius.circular(8),child:Container(margin:const EdgeInsets.all(2),decoration:BoxDecoration(color:active?context.design.tint:Colors.transparent,border:active?Border.all(color:context.design.controlBorder):null,borderRadius:BorderRadius.circular(8)),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[Text(d.day.toString(),style:context.typography.labelMedium?.copyWith(color:d.month==month.month?context.design.ink:context.design.secondary)),if(count>0)Text('$count',style:context.typography.labelSmall?.copyWith(color:context.design.accentText,fontWeight:FontWeight.w800))])))));}).toList());}),
- const Gap(8),Text('Zahl unter dem Datum = gespeicherte Einheiten',style:context.typography.labelSmall),
- Section(dateLabel(selected)),if(selectedWorkouts.isEmpty)const EmptyNotice('An diesem Tag ist kein Training gespeichert.')else
- for(final x in selectedWorkouts)ListTile(contentPadding:EdgeInsets.zero,title:Text(x['name']),subtitle:Text('${duration(x['durationSeconds'])} · ${completedSets(x).length} Sätze'),trailing:const Icon(Icons.chevron_right),onTap:()=>push(context,WorkoutDetail(workout:x)))
- ]));
- }
-}
+enum AnalysisSection { overview, calendar, progress }
+
 class AnalysisScreen extends StatefulWidget {
- const AnalysisScreen({super.key});
- @override State<AnalysisScreen> createState()=>_AnalysisScreenState();
+  final AnalysisSection section;
+  final ValueChanged<AnalysisSection> onSectionChanged;
+
+  const AnalysisScreen({
+    super.key,
+    required this.section,
+    required this.onSectionChanged,
+  });
+
+  @override
+  State<AnalysisScreen> createState() => _AnalysisScreenState();
 }
-class _AnalysisScreenState extends State<AnalysisScreen>{
- String period='30',exerciseId='';
- @override Widget build(BuildContext context){
- final s=AppScope.of(context).snapshot;final all=rows(s['workouts']);
- final now=DateTime.now(),from=DateTime(now.year,now.month,now.day-int.parse(period)+1);
- final workouts=period=='36500'?all:all.where((w)=>!DateTime.parse(w['date']).isBefore(from)).toList();
- final stats=muscleStats(workouts).entries.toList()..sort((a,b)=>b.value.compareTo(a.value));
- final exercises=rows(s['exercises']);
- final valid=exercises.any((e)=>e['id']==exerciseId)?exerciseId:exercises.isEmpty?'':exercises.first['id'] as String;
- final h=history(s,valid).where((x)=>period=='36500'||!DateTime.parse(x['date']).isBefore(from)).toList();
- final max=h.isEmpty?0.0:h.map((x)=>(x['max'] as num).toDouble()).reduce((a,b)=>a>b?a:b);
- final total=workouts.fold<double>(0,(n,w)=>n+volume(w));
- return ScreenBody(children:[
- SegmentedButton<String>(showSelectedIcon:false,segments:const [ButtonSegment(value:'30',label:Text('30 Tage')),ButtonSegment(value:'90',label:Text('90 Tage')),ButtonSegment(value:'36500',label:Text('Alle'))],selected:{period},onSelectionChanged:(v)=>setState(()=>period=v.first)),
- const Gap(),Panel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Metric('Trainingsvolumen',kg(total),unit:'kg'),Text('${workouts.length} Einheiten · ${workouts.fold<int>(0,(n,x)=>n+completedSets(x).length)} Sätze'),Text('Summe aus Gewicht × Wiederholungen abgeschlossener Sätze.',style:context.typography.bodySmall)])),
- const Section('Fortschritt pro Übung'),
- if(exercises.isEmpty)const EmptyNotice('Lege eine Übung an, um den Fortschritt auszuwerten.')else...[
- DropdownButtonFormField<String>(key:ValueKey(valid),initialValue:valid,isExpanded:true,decoration:const InputDecoration(labelText:'Übung'),items:exercises.map((e)=>DropdownMenuItem(value:e['id'] as String,child:Text(e['name'],overflow:TextOverflow.ellipsis))).toList(),onChanged:(v)=>setState(()=>exerciseId=v??valid)),const Gap(),
- if(h.isEmpty)const EmptyNotice('Für diesen Zeitraum sind noch keine Sätze gespeichert.')else Panel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Metric('Bestwert',kg(max),unit:'kg'),const Gap(),if(h.length>=2)WeightChart(points:h)else const Text('Eine weitere Einheit ist nötig, um einen Verlauf darzustellen.'),const Gap(),for(final x in h.reversed.take(8))ListTile(contentPadding:EdgeInsets.zero,title:Text(dateLabel(x['date'])),trailing:Text('${kg(x['max'])} kg'))]))
- ],
- const Section('Muskelgruppen'),
- if(stats.isEmpty)const EmptyNotice('Die Verteilung erscheint nach deinem ersten Training.')else Panel(child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
- Text('Abgeschlossene Sätze nach primärer Zuordnung, keine gemessene Muskelaktivität.',style:context.typography.bodySmall),
- const Gap(),MuscleBody(bodyModel:AppScope.of(context).bodyModel??'neutral',primaryLabel:'Höchste Satzanzahl',secondaryLabel:'Weitere Zielmuskeln',primary:stats.where((x)=>x.value==stats.first.value).map((x)=>x.key).toList(),secondary:stats.where((x)=>x.value<stats.first.value).map((x)=>x.key).toList()),
- for(final x in stats)...[Row(children:[Expanded(child:Text(x.key)),Text('${x.value} Sätze')]),const Gap(4),LinearProgressIndicator(value:stats.first.value==0?0:x.value/stats.first.value,minHeight:8,borderRadius:BorderRadius.circular(4),color:context.design.accentText,backgroundColor:context.design.tint),const Gap(12)]
- ])),
- const Section('Kalender'),OutlinedButton.icon(onPressed:()=>push(context,const CalendarScreen()),icon:const Icon(Icons.calendar_month_outlined),label:const Text('Einheiten ansehen'))
- ]);
- }
+
+class _AnalysisScreenState extends State<AnalysisScreen> {
+  String period = '30';
+  String exerciseId = '';
+  DateTime month = DateTime(DateTime.now().year, DateTime.now().month);
+  String selectedDay = dayKey(DateTime.now());
+
+  @override
+  Widget build(BuildContext context) {
+    final snapshot = AppScope.of(context).snapshot;
+    final all = rows(snapshot['workouts']);
+    return ScreenBody(
+      key: PageStorageKey(widget.section),
+      top: LayoutBuilder(
+        builder: (context, constraints) {
+          final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+          return SegmentedButton<AnalysisSection>(
+            direction: constraints.maxWidth < 270 * scale
+                ? Axis.vertical
+                : Axis.horizontal,
+            showSelectedIcon: false,
+            segments: const [
+              ButtonSegment(
+                value: AnalysisSection.overview,
+                label: Text('Übersicht'),
+              ),
+              ButtonSegment(
+                value: AnalysisSection.calendar,
+                label: Text('Kalender'),
+              ),
+              ButtonSegment(
+                value: AnalysisSection.progress,
+                label: Text('Fortschritt'),
+              ),
+            ],
+            selected: {widget.section},
+            onSelectionChanged: (values) =>
+                widget.onSectionChanged(values.first),
+          );
+        },
+      ),
+      children: switch (widget.section) {
+        AnalysisSection.overview => overview(context, filtered(all)),
+        AnalysisSection.calendar => calendar(context, all),
+        AnalysisSection.progress => progress(context, snapshot, filtered(all)),
+      },
+    );
+  }
+
+  DateTime get periodStart {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day - int.parse(period) + 1);
+  }
+
+  List<Json> filtered(List<Json> all) => period == '36500'
+      ? all
+      : all.where((w) => !DateTime.parse(w['date']).isBefore(periodStart)).toList();
+
+  Widget periodPicker() => SegmentedButton<String>(
+    showSelectedIcon: false,
+    segments: const [
+      ButtonSegment(value: '30', label: Text('30 Tage')),
+      ButtonSegment(value: '90', label: Text('90 Tage')),
+      ButtonSegment(value: '36500', label: Text('Alle')),
+    ],
+    selected: {period},
+    onSelectionChanged: (values) => setState(() => period = values.first),
+  );
+
+  List<Widget> overview(BuildContext context, List<Json> workouts) {
+    final total = workouts.fold<double>(0, (n, w) => n + volume(w));
+    final sets = workouts.fold<int>(0, (n, w) => n + completedSets(w).length);
+    final seconds = workouts.fold<int>(0, (n, w) => n + (w['durationSeconds'] as int));
+    return [
+      periodPicker(),
+      const Gap(),
+      Panel(child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Metric('Einheiten', workouts.length.toString()),
+          Text('$sets abgeschlossene Sätze · ${duration(seconds)} Trainingszeit'),
+        ],
+      )),
+      const Gap(),
+      Panel(child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Metric('Trainingsvolumen', kg(total), unit: 'kg'),
+          Text('Summe aus Gewicht × Wiederholungen abgeschlossener Sätze.',
+              style: context.typography.bodySmall),
+        ],
+      )),
+      if (workouts.isEmpty) ...[
+        const Gap(),
+        const EmptyNotice('Für diesen Zeitraum ist kein Training gespeichert.'),
+      ],
+    ];
+  }
+
+  void shiftMonth(int offset) {
+    setState(() {
+      month = DateTime(month.year, month.month + offset);
+      selectedDay = dayKey(month);
+    });
+  }
+
+  List<Widget> calendar(BuildContext context, List<Json> workouts) {
+    final days = monthGrid(month);
+    final selectedWorkouts = workouts.where((w) => w['date'] == selectedDay);
+    final monthWorkouts = workouts.where((w) {
+      final day = DateTime.parse(w['date']);
+      return day.year == month.year && day.month == month.month;
+    }).toList();
+    final monthMinutes = monthWorkouts.fold<int>(
+        0, (n, w) => n + (w['durationSeconds'] as int)) ~/ 60;
+    final counts = <String, int>{};
+    for (final w in workouts) {
+      counts.update(w['date'] as String, (n) => n + 1, ifAbsent: () => 1);
+    }
+    const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+    final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final cellHeight = 54.0 * (scale > 1 ? scale : 1);
+    return [
+      Row(children: [
+        IconButton(
+          tooltip: 'Vorheriger Monat',
+          onPressed: () => shiftMonth(-1),
+          icon: const Icon(Icons.chevron_left),
+        ),
+        Expanded(child: Text(
+          DateFormat('MMMM yyyy', 'de_DE').format(month),
+          textAlign: TextAlign.center,
+          style: context.typography.headlineMedium,
+        )),
+        IconButton(
+          tooltip: 'Nächster Monat',
+          onPressed: () => shiftMonth(1),
+          icon: const Icon(Icons.chevron_right),
+        ),
+      ]),
+      const Gap(8),
+      Text('${monthWorkouts.length} ${monthWorkouts.length == 1 ? 'Einheit' : 'Einheiten'} · $monthMinutes min',
+          textAlign: TextAlign.center, style: context.typography.bodySmall),
+      const Gap(),
+      Row(children: [
+        for (final weekday in weekdays)
+          Expanded(child: Text(weekday,
+              textAlign: TextAlign.center,
+              style: context.typography.labelSmall)),
+      ]),
+      const Gap(4),
+      for (var i = 0; i < days.length; i += 7)
+        Row(children: [
+          for (final day in days.skip(i).take(7))
+            Expanded(child: calendarDay(context, day, counts[dayKey(day)] ?? 0, cellHeight)),
+        ]),
+      const Gap(8),
+      Text('Zahl unter dem Datum = gespeicherte Einheiten',
+          style: context.typography.labelSmall),
+      Section(dateLabel(selectedDay)),
+      if (selectedWorkouts.isEmpty)
+        const EmptyNotice('An diesem Tag ist kein Training gespeichert.')
+      else
+        for (final workout in selectedWorkouts)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(workout['name']),
+            subtitle: Text('${duration(workout['durationSeconds'])} · ${completedSets(workout).length} Sätze'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => push(context, WorkoutDetail(workout: workout)),
+          ),
+    ];
+  }
+
+  Widget calendarDay(BuildContext context, DateTime day, int count, double height) {
+    final key = dayKey(day);
+    final active = selectedDay == key;
+    void choose() => setState(() => selectedDay = key);
+    return SizedBox(
+      height: height,
+      child: Semantics(
+        button: true,
+        selected: active,
+        label: '${dateLabel(key)}, $count Trainings',
+        onTap: choose,
+        child: ExcludeSemantics(child: InkWell(
+          onTap: choose,
+          borderRadius: BorderRadius.circular(Space.s),
+          child: Container(
+            margin: const EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              color: active ? context.design.tint : Colors.transparent,
+              border: active ? Border.all(color: context.design.controlBorder) : null,
+              borderRadius: BorderRadius.circular(Space.s),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(day.day.toString(), style: context.typography.labelMedium?.copyWith(
+                  color: day.month == month.month ? context.design.ink : context.design.secondary,
+                )),
+                if (count > 0)
+                  Text('$count', style: context.typography.labelSmall?.copyWith(
+                      color: context.design.accentText, fontWeight: FontWeight.w800)),
+              ],
+            ),
+          ),
+        )),
+      ),
+    );
+  }
+
+  List<Widget> progress(BuildContext context, Json snapshot, List<Json> workouts) {
+    final stats = muscleStats(workouts).entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final exercises = rows(snapshot['exercises']);
+    final valid = exercises.any((e) => e['id'] == exerciseId)
+        ? exerciseId
+        : exercises.isEmpty ? '' : exercises.first['id'] as String;
+    final h = history(snapshot, valid).where((x) =>
+        period == '36500' || !DateTime.parse(x['date']).isBefore(periodStart)).toList();
+    final max = h.isEmpty ? 0.0 : h.map((x) => (x['max'] as num).toDouble())
+        .reduce((a, b) => a > b ? a : b);
+    return [
+      periodPicker(),
+      const Section('Fortschritt pro Übung'),
+      if (exercises.isEmpty)
+        const EmptyNotice('Lege eine Übung an, um den Fortschritt auszuwerten.')
+      else ...[
+        DropdownButtonFormField<String>(
+          key: ValueKey(valid),
+          initialValue: valid,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'Übung'),
+          items: exercises.map((e) => DropdownMenuItem(
+              value: e['id'] as String,
+              child: Text(e['name'], overflow: TextOverflow.ellipsis))).toList(),
+          onChanged: (value) => setState(() => exerciseId = value ?? valid),
+        ),
+        const Gap(),
+        if (h.isEmpty)
+          const EmptyNotice('Für diesen Zeitraum sind noch keine Sätze gespeichert.')
+        else
+          Panel(child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Metric('Bestwert', kg(max), unit: 'kg'),
+              const Gap(),
+              if (h.length >= 2)
+                WeightChart(points: h)
+              else
+                const Text('Eine weitere Einheit ist nötig, um einen Verlauf darzustellen.'),
+              const Gap(),
+              for (final x in h.reversed.take(8))
+                ListTile(contentPadding: EdgeInsets.zero,
+                    title: Text(dateLabel(x['date'])),
+                    trailing: Text('${kg(x['max'])} kg')),
+            ],
+          )),
+      ],
+      const Section('Muskelgruppen'),
+      if (stats.isEmpty)
+        const EmptyNotice('Die Verteilung erscheint nach deinem ersten Training.')
+      else
+        Panel(child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Abgeschlossene Sätze nach primärer Zuordnung, keine gemessene Muskelaktivität.',
+                style: context.typography.bodySmall),
+            const Gap(),
+            MuscleBody(
+              bodyModel: AppScope.of(context).bodyModel ?? 'neutral',
+              primaryLabel: 'Höchste Satzanzahl',
+              secondaryLabel: 'Weitere Zielmuskeln',
+              primary: stats.where((x) => x.value == stats.first.value).map((x) => x.key).toList(),
+              secondary: stats.where((x) => x.value < stats.first.value).map((x) => x.key).toList(),
+            ),
+            for (final x in stats) ...[
+              Row(children: [
+                Expanded(child: Text(x.key)),
+                Text('${x.value} Sätze'),
+              ]),
+              const Gap(4),
+              LinearProgressIndicator(
+                value: stats.first.value == 0 ? 0 : x.value / stats.first.value,
+                minHeight: 8,
+                borderRadius: BorderRadius.circular(4),
+                color: context.design.accentText,
+                backgroundColor: context.design.tint,
+              ),
+              const Gap(12),
+            ],
+          ],
+        )),
+    ];
+  }
 }
+
 class WeightChart extends StatelessWidget{
  final List<Json> points;const WeightChart({super.key,required this.points});
  @override Widget build(BuildContext context){final max=points.map((x)=>(x['max'] as num).toDouble()).reduce((a,b)=>a>b?a:b);
