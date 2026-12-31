@@ -11,40 +11,198 @@ import 'analysis.dart';
 import 'settings.dart';
 
 class HomeShell extends StatefulWidget {
- const HomeShell({super.key});
- @override State<HomeShell> createState()=>_HomeShellState();
+  const HomeShell({super.key});
+
+  @override
+  State<HomeShell> createState() => _HomeShellState();
 }
+
 class _HomeShellState extends State<HomeShell> {
- int selected=0;
- static const destinations=[('Heute',Icons.today_outlined),('Training',Icons.fitness_center_outlined),('Analyse',Icons.insights_outlined),('Ich',Icons.person_outline)];
- @override Widget build(BuildContext context){
- final pages=[Today(onTraining:()=>setState(()=>selected=1)),TrainingOverview(),AnalysisScreen(),SettingsScreen()];
- final wide=MediaQuery.sizeOf(context).width>=760;
- return Scaffold(
- extendBody:!wide,
- appBar:AppBar(title:Row(children:[const RepLogMark(size:34),const SizedBox(width:12),Flexible(child:Text(switch(selected){0=>'Heute',1=>'Training',2=>'Analyse',_=>'Profil'},style:context.typography.headlineLarge))]),actions:[if(selected!=3)IconButton(tooltip:'Einstellungen',onPressed:()=>setState(()=>selected=3),icon:const Icon(Icons.settings_outlined)),const SizedBox(width:8)]),
- body:SafeArea(top:false,bottom:false,child:wide?Row(children:[Padding(padding:const EdgeInsets.all(16),child:GlassSurface(child:NavigationRail(backgroundColor:Colors.transparent,selectedIndex:selected,onDestinationSelected:(i)=>setState(()=>selected=i),extended:MediaQuery.sizeOf(context).width>=1100,destinations:destinations.map((x)=>NavigationRailDestination(icon:Icon(x.$2),label:Text(x.$1))).toList()))),Expanded(child:pages[selected])]):pages[selected]),
- bottomNavigationBar:wide?null:SafeArea(minimum:const EdgeInsets.fromLTRB(12,4,12,8),child:GlassSurface(padding:const EdgeInsets.all(4),child:Row(children:List.generate(destinations.length,(i){
- final isSelected=i==selected;
- final radius=Space.concentric(Space.heroRadius,Space.xs);
- final reduced=MediaQuery.disableAnimationsOf(context);
- return Expanded(child:Semantics(selected:isSelected,button:true,label:destinations[i].$1,onTap:()=>setState(()=>selected=i),child:ExcludeSemantics(child:InkWell(
-  borderRadius:radius,onTap:()=>setState(()=>selected=i),
-  child:AnimatedContainer(duration:reduced?Duration.zero:Space.feedback,curve:Curves.easeOut,
-   constraints:const BoxConstraints(minHeight:60),padding:const EdgeInsets.symmetric(vertical:6,horizontal:2),
-   decoration:BoxDecoration(color:isSelected?context.design.selectedSurface:Colors.transparent,borderRadius:radius),
-   child:ClipRRect(borderRadius:radius,child:Column(mainAxisSize:MainAxisSize.min,children:[
-    AnimatedSwitcher(duration:reduced?Duration.zero:Space.feedback,child:Icon(destinations[i].$2,key:ValueKey(isSelected),color:context.design.ink,size:isSelected?24:22)),
-    Text(destinations[i].$1,style:style(12,isSelected?700:500,1.4,context.design.ink),textAlign:TextAlign.center)
-   ])),
-  ),
- ))));
- }))))); 
- }
+  int selected = 0;
+  final Set<int> visited = {0};
+  AnalysisSection analysisSection = AnalysisSection.overview;
+
+  static const destinations = [
+    ('Heute', Icons.today_outlined),
+    ('Training', Icons.fitness_center_outlined),
+    ('Analyse', Icons.insights_outlined),
+  ];
+
+  void select(int index) {
+    if (selected == index) return;
+    setState(() {
+      selected = index;
+      visited.add(index);
+    });
+  }
+
+  void openCalendar() {
+    setState(() {
+      selected = 2;
+      visited.add(2);
+      analysisSection = AnalysisSection.calendar;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      Today(onTraining: () => select(1), onCalendar: openCalendar),
+      TrainingOverview(onCalendar: openCalendar),
+      AnalysisScreen(
+        section: analysisSection,
+        onSectionChanged: (section) => setState(() => analysisSection = section),
+      ),
+    ];
+    final width = MediaQuery.sizeOf(context).width;
+    final wide = width >= 760;
+    return Scaffold(
+      extendBody: !wide,
+      appBar: AppBar(
+        title: Row(
+          children: [
+            const RepLogMark(size: 34),
+            const SizedBox(width: 12),
+            Flexible(
+              child: Text(
+                destinations[selected].$1,
+                style: context.typography.headlineLarge,
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            tooltip: 'Einstellungen',
+            onPressed: () => push(context, const SettingsScreen()),
+            icon: const Icon(Icons.settings_outlined),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: Row(
+          children: [
+            if (wide)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: GlassSurface(
+                  child: NavigationRail(
+                    backgroundColor: Colors.transparent,
+                    selectedIndex: selected,
+                    onDestinationSelected: select,
+                    extended: width >= 1100,
+                    destinations: destinations
+                        .map((x) => NavigationRailDestination(
+                              icon: Icon(x.$2),
+                              label: Text(x.$1),
+                            ))
+                        .toList(),
+                  ),
+                ),
+              ),
+            Expanded(
+              key: const ValueKey('main-destinations'),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  for (var i = 0; i < pages.length; i++)
+                    if (visited.contains(i))
+                      Offstage(
+                        key: ValueKey(i),
+                        offstage: i != selected,
+                        child: TickerMode(
+                          enabled: i == selected,
+                          child: ExcludeFocus(
+                            excluding: i != selected,
+                            child: pages[i],
+                          ),
+                        ),
+                      ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: wide
+          ? null
+          : SafeArea(
+              minimum: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+              child: GlassSurface(
+                padding: const EdgeInsets.all(4),
+                child: Row(
+                  children: List.generate(destinations.length, (i) {
+                    final isSelected = i == selected;
+                    final radius = Space.concentric(Space.heroRadius, Space.xs);
+                    final reduced = MediaQuery.disableAnimationsOf(context);
+                    return Expanded(
+                      child: Semantics(
+                        selected: isSelected,
+                        button: true,
+                        label: destinations[i].$1,
+                        onTap: () => select(i),
+                        child: ExcludeSemantics(
+                          child: InkWell(
+                            borderRadius: radius,
+                            onTap: () => select(i),
+                            child: AnimatedContainer(
+                              duration: reduced ? Duration.zero : Space.feedback,
+                              curve: Curves.easeOut,
+                              constraints: const BoxConstraints(minHeight: 60),
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 6,
+                                horizontal: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? context.design.selectedSurface
+                                    : Colors.transparent,
+                                borderRadius: radius,
+                              ),
+                              child: ClipRRect(
+                                borderRadius: radius,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    AnimatedSwitcher(
+                                      duration: reduced
+                                          ? Duration.zero
+                                          : Space.feedback,
+                                      child: Icon(
+                                        destinations[i].$2,
+                                        key: ValueKey(isSelected),
+                                        color: context.design.ink,
+                                        size: isSelected ? 24 : 22,
+                                      ),
+                                    ),
+                                    Text(
+                                      destinations[i].$1,
+                                      style: style(12, isSelected ? 700 : 500,
+                                          1.4, context.design.ink),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+                ),
+              ),
+            ),
+    );
+  }
 }
+
 class Today extends StatelessWidget {
- final VoidCallback onTraining;
- const Today({super.key,required this.onTraining});
+ final VoidCallback onTraining, onCalendar;
+ const Today({super.key,required this.onTraining,required this.onCalendar});
  @override Widget build(BuildContext context){
  final a=AppScope.of(context),s=a.snapshot;
  final plans=rows(s['plans']),workouts=rows(s['workouts']).toList()..sort((x,y)=>(y['startedAt'] as String).compareTo(x['startedAt'] as String));
@@ -72,12 +230,13 @@ class Today extends StatelessWidget {
  const Section('Letzte Einheit'),
  if(workouts.isEmpty)const EmptyNotice('Noch kein Training gespeichert. Deine abgeschlossenen Einheiten erscheinen hier.')else
  ListTile(contentPadding:EdgeInsets.zero,title:Text(workouts.first['name']),subtitle:Text('${dateLabel(workouts.first["date"])} · ${duration(workouts.first["durationSeconds"])}'),trailing:const Icon(Icons.chevron_right),onTap:()=>push(context,WorkoutDetail(workout:workouts.first))),
- const Section('Kalender'),OutlinedButton.icon(onPressed:()=>push(context,const CalendarScreen()),icon:const Icon(Icons.calendar_month_outlined),label:const Text('Trainingskalender öffnen'))
+ const Section('Kalender'),OutlinedButton.icon(onPressed:onCalendar,icon:const Icon(Icons.calendar_month_outlined),label:const Text('Trainingskalender öffnen'))
  ]);
  }
 }
 class TrainingOverview extends StatelessWidget {
- const TrainingOverview({super.key});
+ final VoidCallback onCalendar;
+ const TrainingOverview({super.key,required this.onCalendar});
  @override Widget build(BuildContext context){final a=AppScope.of(context);final s=a.snapshot;final plans=rows(s['plans']);
  return ScreenBody(children:[
  if(s['active']!=null)FilledButton.icon(onPressed:()=>push(context,const WorkoutScreen()),icon:const Icon(Icons.play_arrow),label:const Text('Aktives Training fortsetzen'))else FilledButton.icon(onPressed:a.saving?null:()=>start(context,null),icon:const Icon(Icons.add),label:const Text('Freies Training starten')),
@@ -91,7 +250,7 @@ class TrainingOverview extends StatelessWidget {
  ])),const Gap(12)],
  OutlinedButton.icon(onPressed:()=>push(context,const PlanEditor()),icon:const Icon(Icons.add),label:const Text('Trainingsplan hinzufügen')),
  const Section('Übungen'),OutlinedButton.icon(onPressed:()=>push(context,const CatalogScreen()),icon:const Icon(Icons.list_alt_outlined),label:const Text('Übungskatalog öffnen')),
- const Section('Historie'),OutlinedButton.icon(onPressed:()=>push(context,const CalendarScreen()),icon:const Icon(Icons.calendar_month_outlined),label:const Text('Trainingskalender'))
+ const Section('Historie'),OutlinedButton.icon(onPressed:onCalendar,icon:const Icon(Icons.calendar_month_outlined),label:const Text('Trainingskalender'))
  ]);
  }
 }
